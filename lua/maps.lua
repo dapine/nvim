@@ -8,6 +8,9 @@ map("n", "0", "^")
 map("i", "jk", "<esc>")
 map("i", "<C-d>", "<del>")
 
+map("n", "j", 'v:count == 0 ? "gj" : "j"', { expr = true, silent = true })
+map("n", "k", 'v:count == 0 ? "gk" : "k"', { expr = true, silent = true })
+
 vim.keymap.set("n", "<Leader>m", require("harpoon.mark").add_file, {})
 vim.keymap.set("n", "<Leader>ml", require("harpoon.ui").toggle_quick_menu, {})
 vim.keymap.set("n", "<Leader>u", function()

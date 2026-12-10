@@ -13,6 +13,8 @@ vim.opt.clipboard = "unnamedplus"
 vim.opt.completeopt = "menuone,noselect,popup"
 vim.opt.mouse = "a"
 vim.opt.scrolloff = 10
+vim.opt.wrap = true
+vim.opt.linebreak = true
 
 -- Visual
 vim.opt.showmatch = true
