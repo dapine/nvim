@@ -5,7 +5,7 @@ vim.pack.add({ "https://github.com/ThePrimeagen/harpoon.git" })
 vim.pack.add({ "https://github.com/nvim-mini/mini.nvim.git" })
 vim.pack.add({ "https://github.com/stevearc/oil.nvim.git" })
 vim.pack.add({ "https://github.com/nvim-lua/plenary.nvim.git" })
-vim.pack.add({ { src = "https://github.com/nvim-treesitter/nvim-treesitter.git", version = "master" } })
+vim.pack.add({ { src = "https://github.com/nvim-treesitter/nvim-treesitter.git", version = "main" } })
 vim.pack.add({ "https://github.com/RRethy/nvim-treesitter-endwise.git" })
 vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
 vim.pack.add({ "https://github.com/f-person/auto-dark-mode.nvim" })
@@ -42,12 +42,7 @@ require("oil").setup({
     },
 })
 
-require("nvim-treesitter.config").setup({
-    highlight = { enable = true },
-    indent = { enable = true },
-    endwise = { enable = true },
-    ensure_installed = { "rust", "lua", "bash", "elixir", "eex", "heex" },
-})
+require("nvim-treesitter").install({ "rust", "elixir", "eex", "heex" })
 
 require("auto-dark-mode").setup({
     set_dark_mode = function()
