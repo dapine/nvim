@@ -15,6 +15,9 @@ vim.opt.mouse = "a"
 vim.opt.scrolloff = 10
 vim.opt.wrap = true
 vim.opt.linebreak = true
+vim.opt.path:append("**")
+vim.opt.wildoptions:append({ "pum", "fuzzy" })
+vim.opt.wildignore:append({ "**/node_modules/*", "**/.git/*", "**/_build/*" })
 
 -- Visual
 vim.opt.showmatch = true

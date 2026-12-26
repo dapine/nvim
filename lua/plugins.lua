@@ -33,7 +33,6 @@ require("mini.indentscope").setup({
     symbol = "┊",
 })
 require("mini.pairs").setup({})
-require("mini.pick").setup()
 
 require("oil").setup({
     keymaps = {
