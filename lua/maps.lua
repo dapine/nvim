@@ -29,5 +29,3 @@ end, {})
 vim.keymap.set("n", "<Leader>fb", "<CMD>Oil<CR>")
 
 vim.keymap.set("n", "<Leader>ff", ":find ", { noremap = true })
-vim.keymap.set("n", "<Leader>gr", "<CMD>Pick grep_live tool='rg'<CR>", { noremap = true })
-vim.keymap.set("n", "<Leader>b", "<CMD>Pick buffers<CR>", { noremap = true })
