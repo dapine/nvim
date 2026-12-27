@@ -26,6 +26,5 @@ vim.keymap.set("n", "<Leader>p", function()
     require("harpoon.ui").nav_file(4)
 end, {})
 
-vim.keymap.set("n", "<Leader>fb", "<CMD>Oil<CR>")
-
+vim.keymap.set("n", "<Leader>fb", ":e .<cr>")
 vim.keymap.set("n", "<Leader>ff", ":find ", { noremap = true })
