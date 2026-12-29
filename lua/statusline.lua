@@ -105,43 +105,8 @@ local function filename()
     return fname .. " "
 end
 
-local function lsp()
-    local count = {}
-    local levels = {
-        errors = "Error",
-        warnings = "Warn",
-        info = "Info",
-        hints = "Hint",
-    }
-
-    for k, level in pairs(levels) do
-        count[k] = vim.tbl_count(vim.diagnostic.get(0, { severity = level }))
-    end
-
-    local errors = ""
-    local warnings = ""
-    local hints = ""
-    local info = ""
-
-    local error_label = Settings.use_nerd_fonts and " " or "E: "
-    local warning_label = Settings.use_nerd_fonts and " " or "W: "
-    local hint_label = Settings.use_nerd_fonts and " " or "H: "
-    local info_label = Settings.use_nerd_fonts and " " or "I: "
-
-    if count["errors"] ~= 0 then
-        errors = table.concat({ " %#LspDiagnosticsSignError# ", error_label, count["errors"] })
-    end
-    if count["warnings"] ~= 0 then
-        warnings = table.concat({ " %#LspDiagnosticsSignWarning# ", warning_label, count["warnings"] })
-    end
-    if count["hints"] ~= 0 then
-        hints = table.concat({ " %#LspDiagnosticsSignHint# ", hint_label, count["hints"] })
-    end
-    if count["info"] ~= 0 then
-        info = table.concat({ " %#LspDiagnosticsSignInformation# ", info_label, count["info"] })
-    end
-
-    return errors .. warnings .. hints .. info .. "%#Normal#"
+local function diagnostics()
+    return string.format(" %s ", vim.diagnostic.status())
 end
 
 local function filetype()
@@ -180,7 +145,7 @@ Statusline.active = function()
         filename(),
         "%#Normal#",
         "%=",
-        lsp(),
+        diagnostics(),
         "%#StatusLineExtra#",
         filetype(),
         lineinfo(),
