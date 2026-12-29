@@ -1,16 +1,14 @@
 -- thx to https://nuxsh.is-a.dev/blog/custom-nvim-statusline.html
 
-local M = {}
-
-Settings = {
-    colorscheme = "default"
-}
-
-function M.setup(user_settings)
-    local us = user_settings == nil and {} or user_settings
-    Settings = vim.tbl_deep_extend("force", Settings, us)
-    vim.cmd([[set statusline=%!v:lua.Statusline.active()]])
+local function set_highlights()
+    local stl = vim.api.nvim_get_hl(0, { name = "StatusLine", link = false })
+    vim.api.nvim_set_hl(0, "StatusLineBold", { fg = stl.fg, bg = stl.bg, bold = true })
 end
+
+set_highlights()
+vim.api.nvim_create_autocmd("ColorScheme", {
+    callback = set_highlights,
+})
 
 local modes = {
     ["n"] = "NORMAL",
@@ -38,45 +36,6 @@ local modes = {
 local function mode()
     local current_mode = vim.api.nvim_get_mode().mode
     return string.format(" %s ", modes[current_mode]):upper()
-end
-
-local function update_mode_colors()
-    if Settings.colorscheme == "modus_operandi" then
-        local colors = require("modus-themes.colors").setup()
-
-        vim.api.nvim_set_hl(0, 'StatuslineAccent', { bg = colors.blue_faint, fg = colors.bg_dim })
-        vim.api.nvim_set_hl(0, 'StatuslineInsertAccent', { bg = colors.green_faint, fg = colors.bg_dim })
-        vim.api.nvim_set_hl(0, 'StatuslineVisualAccent', { bg = colors.magenta_faint, fg = colors.bg_dim })
-        vim.api.nvim_set_hl(0, 'StatuslineReplaceAccent', { bg = colors.red_faint, fg = colors.bg_dim })
-        vim.api.nvim_set_hl(0, 'StatuslineCmdLineAccent', { bg = colors.yellow_faint, fg = colors.bg_dim })
-        vim.api.nvim_set_hl(0, 'StatuslineTerminalAccent', { bg = colors.green_faint, fg = colors.bg_dim })
-    elseif Settings.colorscheme == "jellybeans" then
-        local palette = require("jellybeans.palettes").get_palette("jellybeans").palette
-
-        vim.api.nvim_set_hl(0, 'StatuslineAccent', { bg = palette.ship_cove, fg = palette.background })
-        vim.api.nvim_set_hl(0, 'StatuslineInsertAccent', { bg = palette.green_smoke, fg = palette.background })
-        vim.api.nvim_set_hl(0, 'StatuslineVisualAccent', { bg = palette.wewak, fg = palette.background })
-        vim.api.nvim_set_hl(0, 'StatuslineReplaceAccent', { bg = palette.old_brick, fg = palette.foreground })
-        vim.api.nvim_set_hl(0, 'StatuslineCmdLineAccent', { bg = palette.goldenrod, fg = palette.background })
-        vim.api.nvim_set_hl(0, 'StatuslineTerminalAccent', { bg = palette.green_smoke, fg = palette.background })
-    end
-
-    local current_mode = vim.api.nvim_get_mode().mode
-    local mode_color = "%#StatusLineAccent#"
-    if current_mode == "n" then
-        mode_color = "%#StatuslineAccent#"
-    elseif current_mode == "i" or current_mode == "ic" then
-        mode_color = "%#StatuslineInsertAccent#"
-    elseif current_mode == "v" or current_mode == "V" or current_mode == "" then
-        mode_color = "%#StatuslineVisualAccent#"
-    elseif current_mode == "R" then
-        mode_color = "%#StatuslineReplaceAccent#"
-    elseif current_mode == "c" then
-        mode_color = "%#StatuslineCmdLineAccent#"
-    elseif current_mode == "t" then
-        mode_color = "%#StatuslineTerminalAccent#"
-    end
-    return mode_color
 end
 
 local function filepath()
@@ -128,22 +87,18 @@ Statusline = {}
 
 Statusline.active = function()
     return table.concat({
-        "%#StatusLine#",
-        update_mode_colors(),
+        "%#StatusLineBold#",
         mode(),
         "%#StatusLine#",
         git_branch(),
-        "%#Normal# ",
         file_modified(),
         filepath(),
         filename(),
-        "%#Normal#",
         "%=",
         diagnostics(),
-        "%#StatusLine#",
         filetype(),
         lineinfo(),
     })
 end
 
-return M
+vim.cmd([[set statusline=%!v:lua.Statusline.active()]])

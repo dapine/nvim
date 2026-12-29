@@ -27,6 +27,8 @@ vim.opt.number = true
 vim.opt.relativenumber = true
 vim.opt.showmode = false
 vim.opt.termguicolors = true
+vim.cmd("set background=light")
+vim.cmd("colorscheme modus_operandi")
 
 vim.api.nvim_create_user_command("Rg", function(opts)
     vim.cmd("silent grep! " .. opts.args)
