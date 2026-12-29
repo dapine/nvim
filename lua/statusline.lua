@@ -134,10 +134,10 @@ Statusline = {}
 
 Statusline.active = function()
     return table.concat({
-        "%#Statusline#",
+        "%#StatusLine#",
         update_mode_colors(),
         mode(),
-        "%#Statusline#",
+        "%#StatusLine#",
         git_branch(),
         "%#Normal# ",
         file_modified(),
@@ -146,7 +146,7 @@ Statusline.active = function()
         "%#Normal#",
         "%=",
         diagnostics(),
-        "%#StatusLineExtra#",
+        "%#StatusLine#",
         filetype(),
         lineinfo(),
     })
