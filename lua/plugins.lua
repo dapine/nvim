@@ -1,9 +1,7 @@
 vim.pack.add({ "https://github.com/miikanissi/modus-themes.nvim.git" })
 vim.pack.add({ "https://github.com/WTFox/jellybeans.nvim" })
 vim.pack.add({ "https://github.com/lewis6991/gitsigns.nvim.git" })
-vim.pack.add({ "https://github.com/ThePrimeagen/harpoon.git" })
 vim.pack.add({ "https://github.com/nvim-mini/mini.nvim.git" })
-vim.pack.add({ "https://github.com/nvim-lua/plenary.nvim.git" })
 vim.pack.add({ { src = "https://github.com/nvim-treesitter/nvim-treesitter.git", version = "main" } })
 vim.pack.add({ "https://github.com/RRethy/nvim-treesitter-endwise.git" })
 vim.pack.add({ "https://github.com/neovim/nvim-lspconfig" })
@@ -16,8 +14,6 @@ require("gitsigns").setup({
         vim.keymap.set("n", "<leader>gb", gs.toggle_current_line_blame)
     end,
 })
-
-require("harpoon").setup()
 
 require("mini.trailspace").setup()
 require("mini.surround").setup({
